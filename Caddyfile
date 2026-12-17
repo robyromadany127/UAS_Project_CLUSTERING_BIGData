@@ -1,0 +1,16 @@
+# Production VPS Reverse Proxy with Automatic HTTPS (Let's Encrypt)
+# Replace analytics.yourdomain.com with your VPS domain name.
+analytics.yourdomain.com {
+    encode zstd gzip
+
+    reverse_proxy gateway:8080 {
+        flush_interval -1
+        header_up X-Real-IP {remote_host}
+    }
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options SAMEORIGIN
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+}

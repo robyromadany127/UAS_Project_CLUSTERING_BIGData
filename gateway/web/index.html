@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Data & Statistical Clustering Dashboard — Go + Lean Python + DuckDB</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Big Data &amp; Statistical Customer Clustering</h1>
+      <p class="subtitle">Polyglot Stack: Go 1.24 Gateway (go:embed) + Lean Python + DuckDB/Polars/Parquet &bull; UCI Online Retail II (1,06M+ Baris)</p>
+    </div>
+    <div class="health-pill" id="health-pill">Memeriksa Status...</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tab1">1. Pra-Uji Statistik &amp; EDA</button>
+    <button class="tab-btn" data-tab="tab2">2. Eksplorasi 4 Model Clustering</button>
+    <button class="tab-btn" data-tab="tab3">3. Uji Post-Hoc, SHAP &amp; Prediktor</button>
+    <button class="tab-btn" data-tab="tab4">4. Skalabilitas Big Data &amp; Telemetri</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1 -->
+    <section id="tab1" class="tab-panel active">
+      <div class="kpi-grid" id="kpi-tab1"></div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Seleksi Multikolinearitas (VIF &lt; 5) &amp; Kecukupan Data</h3>
+          <div id="vif-table-wrap"></div>
+        </div>
+        <div class="card">
+          <h3>Diagnostik Distribusi (Sebelum vs Sesudah Yeo-Johnson + RobustScaler)</h3>
+          <div id="dist-table-wrap"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Galeri Grafik Publikasi 300 DPI — Pra-Uji Statistik &amp; Seleksi K*</h3>
+        <div class="fig-grid">
+          <figure><img src="/api/figures/fig_4_1_eda_distributions.png" alt="EDA Distributions" /><figcaption>Gambar 4.1 Distribusi Sebelum vs Sesudah Yeo-Johnson</figcaption></figure>
+          <figure><img src="/api/figures/fig_4_2_correlation_vif_hopkins.png" alt="VIF and Hopkins" /><figcaption>Gambar 4.2 Korelasi Spearman, VIF &amp; Hopkins H</figcaption></figure>
+          <figure><img src="/api/figures/fig_4_3_mahalanobis_outliers.png" alt="Mahalanobis Q-Q" /><figcaption>Gambar 4.3 Q-Q Plot Jarak Mahalanobis (Outlier χ²)</figcaption></figure>
+          <figure><img src="/api/figures/fig_4_4_optimal_k_statistical.png" alt="Optimal K" /><figcaption>Gambar 4.4 Elbow, Silhouette, Gap Statistic &amp; GMM BIC</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab2" class="tab-panel">
+      <div class="card">
+        <div class="toolbar">
+          <h3>Proyeksi Interaktif 2D (UMAP / PCA) — Pilih Paradigma Model</h3>
+          <div class="controls">
+            <select id="model-select">
+              <option value="leiden">UMAP + Leiden Graph Clustering (SOTA 2024–2026)</option>
+              <option value="kmeans">Mini-Batch K-Means (Big Data Baseline)</option>
+              <option value="bgmm">Bayesian GMM (Probabilistik Dirichlet Process)</option>
+              <option value="hdbscan">HDBSCAN (Modern Density-Based)</option>
+            </select>
+            <select id="proj-select">
+              <option value="umap">Manifold UMAP 2D</option>
+              <option value="pca">Proyeksi Linear PCA 2D</option>
+            </select>
+          </div>
+        </div>
+        <div class="scatter-wrap">
+          <canvas id="scatter-canvas" width="900" height="470"></canvas>
+          <div id="scatter-tooltip" class="tooltip hidden"></div>
+        </div>
+        <div id="cluster-legend" class="legend-bar"></div>
+      </div>
+
+      <div class="card">
+        <h3>Perbandingan Kuantitatif 4 Model &amp; Bootstrap 95% Confidence Interval</h3>
+        <div id="model-comp-table"></div>
+      </div>
+
+      <div class="card">
+        <h3>Grafik Komparasi 4 Model &amp; Profil Silhouette (300 DPI)</h3>
+        <div class="fig-grid">
+          <figure><img src="/api/figures/fig_4_5_model_comparison_2d.png" alt="Model Comparison 2D" /><figcaption>Gambar 4.5 Komparasi 4 Model pada UMAP 2D</figcaption></figure>
+          <figure><img src="/api/figures/fig_4_6_silhouette_profiles.png" alt="Silhouette Profiles" /><figcaption>Gambar 4.6 Diagram Silhouette per Klaster</figcaption></figure>
+          <figure><img src="/api/figures/fig_4_7_benchmark_metrics_ci.png" alt="Bootstrap 95 CI" /><figcaption>Gambar 4.7 Benchmark Metrik &amp; Bootstrap ARI (95% CI)</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab3" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <h3>Uji Inferensial Kruskal-Wallis &amp; Effect Size (ε²) + PERMANOVA</h3>
+          <div id="permanova-banner" class="banner"></div>
+          <div id="kruskal-table-wrap"></div>
+        </div>
+        <div class="card">
+          <h3>Live Customer Segment Simulator (Scoring Real-Time)</h3>
+          <form id="predict-form" class="predict-grid">
+            <label>Recency (hari)<input type="number" step="1" name="recency_days" value="18" required /></label>
+            <label>Frequency (order)<input type="number" step="1" name="frequency" value="12" required /></label>
+            <label>Monetary (£)<input type="number" step="0.1" name="monetary" value="4850" required /></label>
+            <label>Avg Order Value (£)<input type="number" step="0.1" name="avg_order_value" value="404" required /></label>
+            <label>Tenure (hari)<input type="number" step="1" name="tenure_days" value="320" required /></label>
+            <label>Basket Entropy<input type="number" step="0.01" name="basket_entropy" value="2.8" required /></label>
+            <label>Avg Items / Order<input type="number" step="0.1" name="avg_items_per_order" value="18" required /></label>
+            <label>Cancellation Rate<input type="number" step="0.01" min="0" max="1" name="cancellation_rate" value="0.02" required /></label>
+            <button type="submit" class="btn-primary full-span">Prediksi Segmen &amp; Rekomendasi</button>
+          </form>
+          <div id="predict-result" class="predict-result"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Profil Segmen Pelanggan (Mean, SD, Median, IQR) &amp; Persona Bisnis</h3>
+        <div id="profiles-table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h3>Grafik Profiling, Dunn Post-Hoc FDR &amp; SHAP Explainability (300 DPI)</h3>
+        <div class="fig-grid">
+          <figure><img src="/api/figures/fig_4_8_cluster_profiling_radar_heatmap.png" alt="Profiling Radar" /><figcaption>Gambar 4.8 Heatmap Z-Score &amp; Radar Segmen</figcaption></figure>
+          <figure><img src="/api/figures/fig_4_9_statistical_posthoc_effectsize.png" alt="Posthoc Dunn" /><figcaption>Gambar 4.9 Effect Size ε² &amp; Dunn Post-Hoc BH-FDR</figcaption></figure>
+          <figure><img src="/api/figures/fig_4_10_shap_explainability.png" alt="SHAP" /><figcaption>Gambar 4.10 SHAP Feature Importance (Surrogate LightGBM)</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab4" class="tab-panel">
+      <div class="kpi-grid" id="kpi-tab4"></div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Uji Latensi Cache Go TTL &amp; Validator CSV O(1)</h3>
+          <div class="btn-row">
+            <button id="btn-cache-test" class="btn-primary">Uji /api/summary (Cache MISS/HIT)</button>
+            <button id="btn-sse-run" class="btn-secondary">Jalankan SSE Pipeline Stream</button>
+          </div>
+          <pre id="telemetry-log" class="console-box">Klik tombol di atas untuk menguji latensi cache Go dan SSE streaming...</pre>
+        </div>
+        <div class="card">
+          <h3>Benchmark Skalabilitas Big Data (DuckDB + Polars + Parquet)</h3>
+          <div id="scalability-table-wrap"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Arsitektur Poliglot &amp; Kurva Skalabilitas Resource (300 DPI)</h3>
+        <div class="fig-grid">
+          <figure><img src="/api/figures/fig_3_1_architecture.png" alt="Architecture" /><figcaption>Gambar 3.1 Arsitektur Poliglot Go + Lean Python + DuckDB</figcaption></figure>
+          <figure><img src="/api/figures/fig_4_11_scalability_resource.png" alt="Scalability" /><figcaption>Gambar 4.11 Skalabilitas Waktu, RAM &amp; Footprint Docker</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

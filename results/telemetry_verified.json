@@ -1,0 +1,140 @@
+{
+  "docker_images": [
+    "uas_clustering_project-analytics-engine|latest|1.53GB",
+    "uas_clustering_project-gateway|latest|17.9MB"
+  ],
+  "docker_compose_ps": [
+    "NAME                   IMAGE                                     COMMAND                  SERVICE            CREATED          STATUS                    PORTS",
+    "uas-analytics-engine   uas_clustering_project-analytics-engine   \"uvicorn app.main:ap\u2026\"   analytics-engine   11 minutes ago   Up 11 minutes (healthy)   8000/tcp",
+    "uas-go-gateway         uas_clustering_project-gateway            \"/usr/local/bin/gate\u2026\"   gateway            14 minutes ago   Up 14 minutes (healthy)   0.0.0.0:8098->8080/tcp, [::]:8098->8080/tcp"
+  ],
+  "docker_stats": [
+    "uas-go-gateway|0.00%|5.574MiB / 128MiB|4.35%",
+    "uas-analytics-engine|0.29%|376.4MiB / 2GiB|18.38%"
+  ],
+  "health": {
+    "analytics_engine": {
+      "duckdb_ready": true,
+      "duckdb_tables": [
+        "customer_features",
+        "transactions_clean"
+      ],
+      "rss_mib": 575.62,
+      "service": "analytics-engine",
+      "status": "ok",
+      "summary_ready": true
+    },
+    "cache_hit_pct": "0.0",
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "go_alloc_mib": "2.22",
+    "go_sys_mib": "6.83",
+    "go_version": "go1.24.13",
+    "goroutines": 5,
+    "service": "go-api-gateway",
+    "status": "ok",
+    "uptime_sec": 860
+  },
+  "summary_probe_1": {
+    "code": 200,
+    "x_cache": "MISS",
+    "gateway_ms": "16.776",
+    "client_ms": 22.519
+  },
+  "summary_probe_2": {
+    "code": 200,
+    "x_cache": "HIT",
+    "gateway_ms": "0.003",
+    "client_ms": 5.188
+  },
+  "clusters_probe_1": {
+    "code": 200,
+    "x_cache": "MISS",
+    "gateway_ms": "91.573",
+    "points_count": 5878
+  },
+  "clusters_probe_2": {
+    "code": 200,
+    "x_cache": "HIT",
+    "gateway_ms": "0.004"
+  },
+  "predict_probe": {
+    "code": 200,
+    "client_ms": 84.41,
+    "response": {
+      "winning_model": "kmeans",
+      "predicted_cluster": 0,
+      "persona": "VIP Champions / Core Wholesale",
+      "surrogate_confidence": 1.0,
+      "bgmm_posterior_peak": 0.9282,
+      "cluster_profile_reference": {
+        "cluster": 0,
+        "count": 2112,
+        "pct_of_clustered": 35.93,
+        "pct_of_total": 35.93,
+        "recency_days_mean": 76.685,
+        "recency_days_sd": 104.431,
+        "recency_days_median": 33.0,
+        "recency_days_iqr": 75.25,
+        "recency_days_z": -0.598,
+        "frequency_mean": 10.604,
+        "frequency_sd": 15.731,
+        "frequency_median": 7.0,
+        "frequency_iqr": 8.0,
+        "frequency_z": 0.332,
+        "monetary_mean": 3690.951,
+        "monetary_sd": 8191.944,
+        "monetary_median": 1809.545,
+        "monetary_iqr": 2475.545,
+        "monetary_z": 0.046,
+        "avg_order_value_mean": 308.208,
+        "avg_order_value_sd": 159.232,
+        "avg_order_value_median": 280.653,
+        "avg_order_value_iqr": 149.022,
+        "avg_order_value_z": -0.067,
+        "tenure_days_mean": 463.174,
+        "tenure_days_sd": 204.886,
+        "tenure_days_median": 497.5,
+        "tenure_days_iqr": 318.25,
+        "tenure_days_z": 0.729,
+        "basket_entropy_mean": 2.9,
+        "basket_entropy_sd": 0.538,
+        "basket_entropy_median": 3.006,
+        "basket_entropy_iqr": 0.613,
+        "basket_entropy_z": 0.401,
+        "avg_items_per_order_mean": 16.019,
+        "avg_items_per_order_sd": 8.147,
+        "avg_items_per_order_median": 15.0,
+        "avg_items_per_order_iqr": 9.619,
+        "avg_items_per_order_z": -0.282,
+        "cancellation_rate_mean": 0.149,
+        "cancellation_rate_sd": 0.145,
+        "cancellation_rate_median": 0.133,
+        "cancellation_rate_iqr": 0.25,
+        "cancellation_rate_z": 0.193,
+        "persona": "VIP Champions / Core Wholesale"
+      },
+      "recommended_action": "Prioritaskan program loyalitas eksklusif, akun manajer B2B, dan akses early-bird stok grosir."
+    }
+  },
+  "csv_validator_probe": {
+    "column_count": 5,
+    "columns": [
+      "Invoice",
+      "StockCode",
+      "Quantity",
+      "Price",
+      "Customer ID"
+    ],
+    "malformed_rows": 0,
+    "memory_mode": "O(1) streaming",
+    "rows_streamed": 2,
+    "status": "valid"
+  },
+  "go_test_output": "=== RUN   TestHealthEndpoint\n--- PASS: TestHealthEndpoint (0.01s)\n=== RUN   TestTTLCacheMissThenHit\n--- PASS: TestTTLCacheMissThenHit (0.00s)\n=== RUN   TestRateLimiterBlocksBurst\n--- PASS: TestRateLimiterBlocksBurst (0.00s)\n=== RUN   TestEmbeddedFrontendServed\n--- PASS: TestEmbeddedFrontendServed (0.17s)\n=== RUN   TestStreamingCSVValidator\n--- PASS: TestStreamingCSVValidator (0.00s)\nPASS\nok  \tuas-clustering-gateway\t2.553s",
+  "py_test_summary": [
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "======================= 5 passed, 93 warnings in 38.61s ========================"
+  ]
+}

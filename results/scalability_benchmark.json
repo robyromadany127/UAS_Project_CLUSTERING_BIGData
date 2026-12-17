@@ -1,0 +1,30 @@
+[
+  {
+    "raw_rows": 10000,
+    "customers": 3045,
+    "ingestion_seconds": 0.198,
+    "total_seconds": 13.448,
+    "peak_rss_mib": 1671.53
+  },
+  {
+    "raw_rows": 100000,
+    "customers": 5366,
+    "ingestion_seconds": 0.26,
+    "total_seconds": 6.382,
+    "peak_rss_mib": 1682.36
+  },
+  {
+    "raw_rows": 500000,
+    "customers": 5815,
+    "ingestion_seconds": 0.439,
+    "total_seconds": 7.476,
+    "peak_rss_mib": 1691.6
+  },
+  {
+    "raw_rows": 812297,
+    "customers": 5878,
+    "ingestion_seconds": 0.795,
+    "total_seconds": 8.303,
+    "peak_rss_mib": 1666.43
+  }
+]
